@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Site
+# ---------------------------------------------------------------------------
+title: "SCION Project Ideas"
+tagline: "Open student and research projects from the Network Security Group"
+description: >-
+  BSc, MSc, PhD, semester and paper projects on SCION, offered by the
+  Network Security Group at ETH Zurich.
+
+# Served at https://netsec-ethz.github.io/future
+# url: "https://netsec-ethz.github.io"
+url: "https://elham22.github.io"
+
+baseurl: "/future"
+
+repository: "netsec-ethz/future"
+
+# ---------------------------------------------------------------------------
+# Taxonomy. Add an entry here and it appears in the filter bar and the
+# validator automatically -- no other file needs to change.
+# ---------------------------------------------------------------------------
+levels:
+  - id: bsc
+    label: "BSc thesis"
+  - id: msc
+    label: "MSc thesis"
+  - id: phd
+    label: "PhD topic"
+  - id: semester
+    label: "Semester project"
+  - id: paper
+    label: "Paper project"
+
+statuses:
+  - id: open
+    label: "Open"
+  - id: taken
+    label: "Taken"
+  - id: completed
+    label: "Completed"
+
+# Keep this list short for now. It is what lets the repo open up to other
+# SCION institutions later without touching a single idea file.
+groups:
+  - id: netsec
+    label: "NetSec, ETH Zurich"
+    url: "https://netsec.ethz.ch"
+
+# Ideas not reviewed within this many months are flagged by the stale sweep.
+stale_after_months: 12
+
+# ---------------------------------------------------------------------------
+# Jekyll
+# ---------------------------------------------------------------------------
+collections:
+  ideas:
+    output: true
+    permalink: /ideas/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "ideas"
+    values:
+      layout: "idea"
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
+  - README.md
+  - CONTRIBUTING.md
+  - .github

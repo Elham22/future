@@ -1,0 +1,79 @@
+name: "Propose a project idea"
+description: "Suggest a BSc, MSc, PhD, semester or paper project. No Git required."
+title: "[idea] "
+labels: ["idea-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and a maintainer will turn it into a page on the site.
+        If you are comfortable with Git, opening a pull request instead is
+        faster for everyone -- see
+        [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
+
+  - type: input
+    id: title
+    attributes:
+      label: Project title
+      placeholder: "Multipath congestion control for SCION end hosts"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-sentence summary
+      description: "Shown on the index page. Keep it under 40 words."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: levels
+    attributes:
+      label: Suitable as
+      description: "Tick everything that fits. Most ideas scale across more than one."
+      options:
+        - label: "BSc thesis"
+        - label: "MSc thesis"
+        - label: "PhD topic"
+        - label: "Semester project"
+        - label: "Paper project"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "Context, what the student would do, and how the result is evaluated."
+      value: |
+        ## Context
+
+        ## What you would do
+
+        ## What you need
+
+        ## Scope
+    validations:
+      required: true
+
+  - type: input
+    id: supervisor
+    attributes:
+      label: Supervisor
+      placeholder: "Name <email@inf.ethz.ch>"
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Topics
+      description: "Comma-separated keywords, lowercase."
+      placeholder: "data-plane, transport, measurement"
+
+  - type: input
+    id: links
+    attributes:
+      label: Background reading
+      description: "Optional. One link per line."

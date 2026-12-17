@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Questions about a specific project"
+    url: "https://netsec.ethz.ch/people/"
+    about: "Write directly to the supervisor listed on the idea page -- not here."
+  - name: "SCION documentation"
+    url: "https://docs.scion.org/"
+    about: "Questions about SCION itself rather than about these project offers."

@@ -1,0 +1,123 @@
+---
+layout: default
+---
+{% assign ideas = site.ideas | sort: "title" %}
+{% assign open_count = site.ideas | where: "status", "open" | size %}
+
+<section class="intro">
+  <h1>Project ideas on SCION</h1>
+  <p>
+    {{ site.description }}
+    There {% if open_count == 1 %}is <strong>1</strong> open topic{% else %}are <strong>{{ open_count }}</strong> open topics{% endif %}
+    right now. Most can be scoped up or down &mdash; if a topic interests you but the
+    level does not fit, say so when you write to the supervisor.
+  </p>
+</section>
+
+<section class="controls" aria-label="Filter project ideas">
+  <div class="filter-row">
+    <span class="filter-label" id="lvl-label">Level</span>
+    <div class="chips" role="group" aria-labelledby="lvl-label">
+      <button class="chip is-active" data-filter="level" data-value="all" aria-pressed="true">All</button>
+      {% for l in site.levels %}
+      <button class="chip" data-filter="level" data-value="{{ l.id }}" aria-pressed="false">{{ l.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-label" id="st-label">Status</span>
+    <div class="chips" role="group" aria-labelledby="st-label">
+      <button class="chip is-active" data-filter="status" data-value="open" aria-pressed="true">Open</button>
+      {% for s in site.statuses %}{% unless s.id == "open" %}
+      <button class="chip" data-filter="status" data-value="{{ s.id }}" aria-pressed="false">{{ s.label }}</button>
+      {% endunless %}{% endfor %}
+      <button class="chip" data-filter="status" data-value="all" aria-pressed="false">All</button>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <label class="filter-label" for="q">Search</label>
+    <input type="search" id="q" placeholder="title, topic, supervisor&hellip;" autocomplete="off">
+  </div>
+</section>
+
+<p class="result-count" aria-live="polite"><span id="count"></span></p>
+
+<ul class="ideas" id="ideas">
+{% for idea in ideas %}
+  {% capture haystack %}{{ idea.title }} {{ idea.summary }} {{ idea.tags | join: ' ' }} {% for s in idea.supervisors %}{{ s.name }} {% endfor %}{% endcapture %}
+  <li class="idea-card"
+      data-levels="{{ idea.levels | join: ' ' }}"
+      data-status="{{ idea.status }}"
+      data-group="{{ idea.group }}"
+      data-text="{{ haystack | downcase | strip_newlines | escape }}">
+    <a class="idea-link" href="{{ idea.url | relative_url }}">
+      <h2>{{ idea.title }}</h2>
+      <p class="badges">
+        {% for lid in idea.levels %}
+          {% for l in site.levels %}{% if l.id == lid %}<span class="badge badge-level">{{ l.label }}</span>{% endif %}{% endfor %}
+        {% endfor %}
+        {% unless idea.status == "open" %}
+          {% for s in site.statuses %}{% if s.id == idea.status %}<span class="badge badge-status is-{{ s.id }}">{{ s.label }}</span>{% endif %}{% endfor %}
+        {% endunless %}
+      </p>
+      <p class="summary">{{ idea.summary }}</p>
+      <p class="byline">
+        {% for s in idea.supervisors %}{{ s.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+      </p>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+
+<p class="empty" id="empty" hidden>
+  No ideas match that combination. Try widening the level or clearing the search box &mdash;
+  and if you have a topic of your own,
+  <a href="https://github.com/{{ site.repository }}/issues/new/choose">propose it</a>.
+</p>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.idea-card'));
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var q = document.getElementById('q');
+  var state = { level: 'all', status: 'open', text: '' };
+
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okLevel  = state.level === 'all' ||
+                     (' ' + card.dataset.levels + ' ').indexOf(' ' + state.level + ' ') > -1;
+      var okStatus = state.status === 'all' || card.dataset.status === state.status;
+      var okText   = state.text === '' || card.dataset.text.indexOf(state.text) > -1;
+      var show = okLevel && okStatus && okText;
+      card.hidden = !show;
+      if (show) { shown++; }
+    });
+    countEl.textContent = shown + (shown === 1 ? ' idea' : ' ideas');
+    emptyEl.hidden = shown !== 0;
+  }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var group = chip.dataset.filter;
+      state[group] = chip.dataset.value;
+      document.querySelectorAll('.chip[data-filter="' + group + '"]').forEach(function (c) {
+        var active = c === chip;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+
+  q.addEventListener('input', function () {
+    state.text = q.value.trim().toLowerCase();
+    apply();
+  });
+
+  apply();
+})();
+</script>

@@ -1,0 +1,32 @@
+name: "Update an existing idea"
+description: "An idea has been taken, finished, or is no longer on offer."
+title: "[update] "
+labels: ["idea-update"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which idea
+      description: "The file name under _ideas/, or a link to the page."
+      placeholder: "multipath-congestion-control.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change
+    attributes:
+      label: What changed
+      options:
+        - "A student has taken it (status -> taken)"
+        - "It is finished (status -> completed)"
+        - "It is no longer on offer (remove it)"
+        - "It is still open, just confirming (bump last_reviewed)"
+        - "Something in the text is wrong"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "Student name if relevant, or what the correction should say."

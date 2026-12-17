@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign gid = page.group %}
+<article class="idea-page">
+
+  <p class="crumb"><a href="{{ '/' | relative_url }}">&larr; All project ideas</a></p>
+
+  <h1>{{ page.title }}</h1>
+
+  <p class="badges">
+    {% for lid in page.levels %}
+      {% for l in site.levels %}{% if l.id == lid %}<span class="badge badge-level">{{ l.label }}</span>{% endif %}{% endfor %}
+    {% endfor %}
+    {% for s in site.statuses %}{% if s.id == page.status %}<span class="badge badge-status is-{{ s.id }}">{{ s.label }}</span>{% endif %}{% endfor %}
+  </p>
+
+  <dl class="meta">
+    <dt>Supervision</dt>
+    <dd>
+      {% for s in page.supervisors %}
+        {% if s.email %}<a href="mailto:{{ s.email }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% unless forloop.last %}, {% endunless %}
+      {% endfor %}
+    </dd>
+
+    <dt>Group</dt>
+    <dd>{% for g in site.groups %}{% if g.id == gid %}<a href="{{ g.url }}">{{ g.label }}</a>{% endif %}{% endfor %}</dd>
+
+    {% if page.student %}<dt>Student</dt><dd>{{ page.student }}</dd>{% endif %}
+
+    {% if page.tags and page.tags != empty %}
+    <dt>Topics</dt>
+    <dd>{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</dd>
+    {% endif %}
+
+    <dt>Last reviewed</dt>
+    <dd><time datetime="{{ page.last_reviewed }}">{{ page.last_reviewed | date: "%B %Y" }}</time></dd>
+  </dl>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if page.links and page.links != empty %}
+  <h2>Background reading</h2>
+  <ul class="links">
+    {% for link in page.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if page.status == "open" %}
+  <aside class="callout">
+    <h2>Interested?</h2>
+    <p>
+      Email the supervisor above with a short note on your background and why this
+      topic appeals to you. Mention this page so they know which idea you mean.
+    </p>
+  </aside>
+  {% endif %}
+
+  <p class="source">
+    Something out of date?
+    <a href="https://github.com/{{ site.repository }}/edit/main/_ideas/{{ page.slug }}.md">Edit this page on GitHub</a>.
+  </p>
+
+</article>
